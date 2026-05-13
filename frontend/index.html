@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodOrder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<section class="landing-page" id="landing-page">
+
+  <nav class="landing-navbar">
+    <div class="logo">FOOD<span>ORDER</span></div>
+    <div class="nav-menu">
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">Promo</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="landing-content">
+
+    <div class="landing-left">
+      <div class="mini-tag">🍔 BEST BURGER IN TOWN</div>
+      <h1>MONSTER<br>BURGER</h1>
+      <p>Burger asap dengan daging tebal brutal. Dibuat untuk manusia lapar dan mahasiswa akhir bulan.</p>
+      <div class="landing-buttons">
+        <button onclick="openOrderPage()" class="start-btn">Pesan Sekarang</button>
+        <button onclick="openOrderPage()" class="menu-btn">Lihat Menu</button>
+      </div>
+      <div class="socials">
+        <span>Instagram</span>
+        <span>WhatsApp</span>
+        <span>TikTok</span>
+      </div>
+    </div>
+
+    <div class="landing-right">
+      <div class="burger-glow"></div>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="burger">
+      <div class="price-tag">ONLY<br>29K</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER PAGE -->
+<section class="order-page" id="order-page" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">🍔</div>
+    <button class="side-btn active" onclick="showPage('home')">Home</button>
+    <button class="side-btn" onclick="showPage('menu')">Menu</button>
+    <button class="side-btn" onclick="showPage('promo')">Promo</button>
+    <button class="side-btn" onclick="showPage('history')">History</button>
+    <button class="side-btn back-btn" onclick="backHome()">⬅ Back</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard">
+
+    <!-- HOME PAGE -->
+    <div id="page-home">
+      <div class="topbar">
+        <h2>Pilih Menu Favorit</h2>
+        <input type="text" placeholder="Cari makanan..." id="searchInput">
+      </div>
+      <div class="categories">
+        <button class="cat active" data-category="all">🍔 Semua</button>
+        <button class="cat" data-category="burger">🍔 Burger</button>
+        <button class="cat" data-category="noodles">🍜 Noodles</button>
+        <button class="cat" data-category="drink">🧋 Drinks</button>
+        <button class="cat" data-category="dessert">🍰 Dessert</button>
+      </div>
+      <div class="menu-container" id="menu-container"></div>
+    </div>
+
+    <!-- MENU PAGE -->
+    <div id="page-menu" style="display:none;">
+      <div class="topbar">
+        <h2>Semua Menu</h2>
+      </div>
+      <div class="menu-container" id="menu-container-all"></div>
+    </div>
+
+    <!-- PROMO PAGE -->
+    <div id="page-promo" style="display:none;">
+      <div class="topbar">
+        <h2>Promo Spesial 🔥</h2>
+      </div>
+      <div class="promo-list" id="promo-list"></div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="page-history" style="display:none;">
+      <div class="topbar">
+        <h2>Riwayat Order</h2>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+  </main>
+
+  <!-- CART -->
+  <aside class="cart-section">
+    <h2>Keranjang</h2>
+    <div id="cart-items"></div>
+    <div class="total-box">
+      Total: <span id="total-price">Rp 0</span>
+    </div>
+    <button class="checkout-btn">Checkout</button>
+  </aside>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
